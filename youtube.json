@@ -1,0 +1,6 @@
+{
+  "slash": "/youtube",
+  "description": "pull YouTube transcript + structured summary with timestamps",
+  "prompt": "Process YouTube URL: {args}\n\n1. Try transcript first (fast, no audio download):\n   `yt-dlp --write-auto-subs --skip-download --sub-format vtt --sub-langs en -o '/tmp/takumi-yt.%(ext)s' <url>`\n   If a .vtt lands, parse it (timestamps + text).\n\n2. If no auto-subs available, fall back to audio:\n   `yt-dlp -x --audio-format mp3 -o /tmp/takumi-yt.%(ext)s <url>`\n   Then transcribe via `/transcribe`'s logic.\n\n3. Get metadata: `yt-dlp --dump-json --no-download <url> | jq '{title, uploader, duration, upload_date}'`\n\nOutput:\n\n```\n## <Title> — <uploader>\n<duration> · <upload_date>\n\n## TL;DR\n<3-sentence summary of the whole video>\n\n## Key moments\n- [mm:ss] <one-line description>\n- [mm:ss] <one-line description>\n  (5-10 moments; not every minute — only the ones that matter)\n\n## If you only watch one part\n[mm:ss-mm:ss] <why this segment>\n\n## Full transcript\n<timestamped, paragraph-grouped>\n```\n\nIf the video is short (<3 min) or has no real structure (vlog, music), skip \"Key moments\" — just TL;DR + transcript.\n\nIf the URL is a playlist, ask once: \"Process all N videos or just the first?\"",
+  "capabilities": ["karma:bash", "karma:fs-read", "karma:fs-write", "karma:network"]
+}

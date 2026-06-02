@@ -1,0 +1,6 @@
+{
+  "slash": "/refactor",
+  "description": "refactor a function or module — propose first, change after approval",
+  "prompt": "Refactor target: {args}\n\nPhase 1 — propose, don't touch yet:\n1. Read the target.\n2. List exactly what's wrong with it. Specifics: tight coupling, naming, branching, leaky abstractions. Three issues max — pick the most load-bearing.\n3. For each, describe the smallest change that fixes it.\n4. Stop. Ask the user which to do.\n\nPhase 2 — execute (only after approval):\n5. Make the change.\n6. Run the relevant tests. If they break, fix or roll back.\n7. Report what changed and what's now different downstream.\n\nDon't refactor adjacent code that wasn't asked about. Don't add abstractions for a hypothetical second caller. The point is to make this code clearer, not to redesign the world.",
+  "capabilities": ["karma:bash", "karma:fs-read", "karma:fs-write"]
+}

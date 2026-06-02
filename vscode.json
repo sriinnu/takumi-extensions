@@ -1,0 +1,6 @@
+{
+  "slash": "/code",
+  "description": "open file(s) in VS Code at the right line",
+  "prompt": "Open in VS Code: {args}\n\nArgs forms:\n- `path/to/file.rs` → open file\n- `path/to/file.rs:42` → open at line 42 (use `code -g`)\n- `path/to/file.rs:42:8` → line + column\n- `symbol_name` → grep for the symbol's definition first, then open at that line\n- nothing → `code .` for current dir\n\nUse `code -g <file:line:col>` (the -g flag is the goto-line trick). If `code` isn't on PATH, tell the user once: \"VS Code CLI not installed — Command Palette → 'Shell Command: Install code command in PATH'\".\n\nFor symbol search: prefer `rg --json --line-number 'fn <name>|class <name>|def <name>|const <name>'` and pick the most likely definition (not call sites). If multiple plausible hits, list them and ask which.",
+  "capabilities": ["karma:bash", "karma:fs-read"]
+}

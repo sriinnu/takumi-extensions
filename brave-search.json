@@ -1,0 +1,10 @@
+{
+  "slash": "/search",
+  "description": "web search via Brave — requires BRAVE_API_KEY in your shell env",
+  "prompt": "Search the web for: {args}\n\nUse the `brave_web_search` tool. Read the top results, then give a concise synthesis — not a link dump. Cite source URLs inline.\n\nIf the query is ambiguous, ask once before searching.\n\nFor news or fast-moving topics, prefer recent results and call out the date.\n\nSet up: `export BRAVE_API_KEY=...` in your shell before launching Takumi — the MCP subprocess inherits the parent environment.",
+  "capabilities": ["karma:network"],
+  "mcp": {
+    "command": "npx",
+    "args": ["-y", "@modelcontextprotocol/server-brave-search"]
+  }
+}

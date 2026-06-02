@@ -1,0 +1,10 @@
+{
+  "slash": "/browser",
+  "description": "browse the web — navigate, click, screenshot, scrape",
+  "prompt": "Use the Playwright browser MCP tools to fulfill: {args}\n\nTypical flow:\n- `browser_navigate` to the URL\n- `browser_snapshot` (accessibility tree, fast) or `browser_take_screenshot` (visual)\n- `browser_click` / `browser_type` to interact with elements from the snapshot\n- `browser_evaluate` for JS-based extraction (off by default in some configs)\n\nFor scraping/summarizing: navigate, snapshot, then describe what you see. Don't paste the raw HTML — extract what matters.\n\nFor multi-step tasks: think before clicking. One stray click and the session state drifts.",
+  "capabilities": ["karma:network"],
+  "mcp": {
+    "command": "npx",
+    "args": ["-y", "@playwright/mcp@0.0.75"]
+  }
+}

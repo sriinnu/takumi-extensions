@@ -1,0 +1,6 @@
+{
+  "slash": "/test",
+  "description": "write tests for a function or module",
+  "prompt": "Write tests for: {args}\n\nProcess:\n1. Read the target. Understand the contract — inputs, outputs, edge cases, error modes.\n2. Look at the project's existing tests to match style + framework (don't introduce a new test library).\n3. Write tests that cover: the happy path, one nontrivial edge, one error path. Don't write tests for impossible cases.\n4. Each test name should describe the *behavior*, not the *method* (`returns_none_when_input_is_empty`, not `test_foo`).\n5. Run the new tests to confirm they pass. If they don't, fix until they do.\n\nIf the contract is unclear or the function is too coupled to test directly, say so and stop — don't shotgun mocks at it.",
+  "capabilities": ["karma:bash", "karma:fs-read", "karma:fs-write"]
+}

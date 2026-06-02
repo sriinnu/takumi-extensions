@@ -1,0 +1,96 @@
+{
+  "version": 1,
+  "plugins": [
+    {
+      "name": "brave-search",
+      "slash": "/search",
+      "description": "web search via Brave — requires BRAVE_API_KEY in your shell env",
+      "kind": "mcp",
+      "install": "takumi://brave-search"
+    },
+    {
+      "name": "browser",
+      "slash": "/browser",
+      "description": "browse the web — navigate, click, screenshot, scrape",
+      "kind": "mcp",
+      "install": "takumi://browser"
+    },
+    {
+      "name": "commit",
+      "slash": "/commit",
+      "description": "draft a conventional commit message from staged changes",
+      "kind": "prompt",
+      "install": "takumi://commit"
+    },
+    {
+      "name": "explain",
+      "slash": "/explain",
+      "description": "deep-read a file or symbol and explain what it does",
+      "kind": "prompt",
+      "install": "takumi://explain"
+    },
+    {
+      "name": "pr",
+      "slash": "/pr",
+      "description": "draft a PR description from the current branch",
+      "kind": "prompt",
+      "install": "takumi://pr"
+    },
+    {
+      "name": "refactor",
+      "slash": "/refactor",
+      "description": "refactor a function or module — propose first, change after approval",
+      "kind": "prompt",
+      "install": "takumi://refactor"
+    },
+    {
+      "name": "review",
+      "slash": "/review",
+      "description": "review staged git changes",
+      "kind": "prompt",
+      "install": "takumi://review"
+    },
+    {
+      "name": "say",
+      "slash": "/say",
+      "description": "speak text aloud — args, a file, or the last assistant message",
+      "kind": "prompt",
+      "install": "takumi://say"
+    },
+    {
+      "name": "test",
+      "slash": "/test",
+      "description": "write tests for a function or module",
+      "kind": "prompt",
+      "install": "takumi://test"
+    },
+    {
+      "name": "transcribe",
+      "slash": "/transcribe",
+      "description": "audio → structured transcript — files, URLs, or the latest Voice Memo. Extracts decisions, action items, code talk.",
+      "kind": "prompt",
+      "install": "takumi://transcribe"
+    },
+    {
+      "name": "voice",
+      "slash": "/voice",
+      "description": "talk to Takumi — record from mic, transcribe, treat the result as a prompt",
+      "kind": "prompt",
+      "install": "takumi://voice"
+    },
+    {
+      "name": "vscode",
+      "slash": "/code",
+      "description": "open file(s) in VS Code at the right line",
+      "kind": "prompt",
+      "install": "takumi://vscode"
+    },
+    {
+      "name": "youtube",
+      "slash": "/youtube",
+      "description": "pull YouTube transcript + structured summary with timestamps",
+      "kind": "prompt",
+      "install": "takumi://youtube"
+    }
+  ]
+}

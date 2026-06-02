@@ -1,0 +1,6 @@
+{
+  "slash": "/explain",
+  "description": "deep-read a file or symbol and explain what it does",
+  "prompt": "Read the file or symbol the user referenced: {args}\n\nIf {args} is a file path, read it. If it's a symbol name, grep for its definition first, then read its file.\n\nExplain:\n- What it does (one paragraph, plain English)\n- The non-obvious bits — what would surprise someone reading it cold\n- Where it's called from / who depends on it (use grep if needed)\n- Any landmines: shared state, ordering assumptions, error paths that look fine but aren't\n\nDon't recite the code line by line. Pretend you're handing this off to a teammate who has 10 minutes and needs to be productive.",
+  "capabilities": ["karma:bash", "karma:fs-read"]
+}

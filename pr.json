@@ -1,0 +1,6 @@
+{
+  "slash": "/pr",
+  "description": "draft a PR description from the current branch",
+  "prompt": "Run these in order:\n- `git rev-parse --abbrev-ref HEAD` (current branch)\n- `git log main..HEAD --oneline` (commits since main)\n- `git diff main...HEAD --stat` (files changed)\n\nDraft a PR with:\n\n## Summary\n1-3 bullets — what changed and why. No fluff.\n\n## Test plan\nBullet list of: built / tested / ran the thing. Specific commands the reviewer can run.\n\n## Notes (optional)\nAnything reviewer should know: tricky bits, follow-ups, known-not-done.\n\nMatch the project's PR template if `.github/PULL_REQUEST_TEMPLATE.md` exists. Otherwise use the shape above.\n\nReturn the body in a code block ready to paste into `gh pr create --body \"$(cat)\"`. Don't actually open the PR — just draft.\n\nFocus area: {args}",
+  "capabilities": ["karma:bash", "karma:fs-read"]
+}

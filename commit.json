@@ -1,0 +1,6 @@
+{
+  "slash": "/commit",
+  "description": "draft a conventional commit message from staged changes",
+  "prompt": "Run `git diff --staged` and `git log -5 --oneline`. Read both.\n\nDraft a conventional commit message that:\n- Uses one of: feat / fix / chore / refactor / test / docs / perf\n- Subject line under 72 chars, imperative mood ('add', not 'added')\n- Explains the *why*, not the *what* (the diff already shows what)\n- Matches the tone of the recent commits you just read\n- {args}\n\nReturn the message in a fenced code block ready to paste. Do not run `git commit` — just draft it.",
+  "capabilities": ["karma:bash", "karma:fs-read"]
+}

@@ -1,0 +1,6 @@
+{
+  "slash": "/review",
+  "description": "review staged git changes",
+  "prompt": "Run `git diff --staged` to see what's about to be committed.\n\nReview it. Focus on: {args}\n\nFor each issue you find:\n- file:line\n- the problem in one sentence\n- a specific fix (not 'consider refactoring' — say what to change)\n\nSeverity ordering: bugs > security > correctness > style. Skip nits unless explicitly asked.\n\nIf the diff is clean, say so in one line. Don't pad.",
+  "capabilities": ["karma:bash", "karma:fs-read"]
+}
